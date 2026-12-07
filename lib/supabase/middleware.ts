@@ -43,6 +43,8 @@ export async function updateSession(request: NextRequest) {
     // no user, potentially respond by redirecting the user to the login page
     const url = request.nextUrl.clone()
     url.pathname = '/auth/login'
+    // Send the user back to where they were headed (e.g. an /invite link) after login
+    url.search = `?redirect=${encodeURIComponent(request.nextUrl.pathname + request.nextUrl.search)}`
     return NextResponse.redirect(url)
   }
 

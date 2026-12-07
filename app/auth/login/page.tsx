@@ -30,7 +30,7 @@ function LoginForm() {
     const redirect = searchParams.get("redirect");
     if (redirect) {
       // Validate that redirect is internal (security)
-      if (redirect.startsWith("/")) {
+      if (redirect.startsWith("/") && !redirect.startsWith("//")) {
         setRedirectTo(redirect);
       }
     }

@@ -69,7 +69,7 @@ export function validateInvitation(invitation: {
  * Format invitation URL
  */
 export function formatInvitationUrl(code: string, baseUrl?: string): string {
-  const base = baseUrl || 'https://split-it.tech';
+  const base = baseUrl || 'https://split-it.dnrm.dev';
   return `${base}/invite/${code}`;
 }
 
